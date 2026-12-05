@@ -22,8 +22,8 @@ export function createApp() {
   app.use(cors({ origin: env.CORS_ORIGIN.split(",").map(s => s.trim()), credentials: true }));
   // One JSON log line per request (no query strings or bodies, so no personal data) for Render's log viewer.
   app.use((req, res, next) => {
-    const t = Date.now();
-    res.on("finish", () => { if (req.path !== "/api/live" && req.path !== "/api/health" && env.NODE_ENV !== "test") console.log(JSON.stringify({ t: new Date().toISOString(), m: req.method, p: req.path, s: res.statusCode, ms: Date.now() - t })); });
+    const t = Date.now(), path = req.originalUrl.split("?")[0]; // originalUrl keeps the full path and drops the query string
+    res.on("finish", () => { if (path !== "/api/live" && path !== "/api/health" && env.NODE_ENV !== "test") console.log(JSON.stringify({ t: new Date().toISOString(), m: req.method, p: path, s: res.statusCode, ms: Date.now() - t })); });
     next();
   });
   app.use(express.json({ limit: "100kb" }));

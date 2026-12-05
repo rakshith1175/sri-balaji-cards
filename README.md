@@ -35,7 +35,7 @@ npm run dev                       # website on http://localhost:5173, admin at /
 ```
 cd apps/api
 npm test          # 33 tests, no database needed
-npm run test:db   # full owner flow against a SEPARATE test database (see .env.test.example)
+npm run test:db   # 21 more tests: the whole owner flow against a SEPARATE test database (see .env.test.example)
 cd ../web
 npm run build     # type-checks and builds the website
 ```

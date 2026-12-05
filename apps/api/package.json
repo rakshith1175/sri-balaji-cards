@@ -13,8 +13,8 @@
     "typecheck": "tsc --noEmit",
     "setup": "prisma migrate dev --name init && tsx --env-file=.env prisma/seed.ts",
     "admin:create": "tsx --env-file=.env src/scripts/create-admin.ts",
-    "test": "vitest run --exclude tests/integration.test.ts",
-    "test:db": "node --env-file=.env.test node_modules/vitest/vitest.mjs run tests/integration.test.ts",
+    "test": "vitest run --exclude \"tests/integration*.test.ts\"",
+    "test:db": "node --env-file=.env.test node_modules/vitest/vitest.mjs run integration",
     "admin:create:prod": "node dist/scripts/create-admin.js"
   },
   "dependencies": {
