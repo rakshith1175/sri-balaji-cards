@@ -1,0 +1,8 @@
+# Local development database only. Run: docker compose up -d
+services:
+  db:
+    image: postgres:16
+    environment: { POSTGRES_USER: sbc, POSTGRES_PASSWORD: local-dev-only, POSTGRES_DB: sbc }
+    ports: ["5432:5432"]
+    volumes: [sbc_pg:/var/lib/postgresql/data]
+volumes: { sbc_pg: {} }

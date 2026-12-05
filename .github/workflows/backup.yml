@@ -1,0 +1,21 @@
+name: Weekly database backup
+on:
+  schedule: [{ cron: "30 21 * * 6" }]   # Sunday 03:00 India time
+  workflow_dispatch: {}
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dump the production database
+        env:
+          DB: ${{ secrets.BACKUP_DATABASE_URL }}
+        run: |
+          test -n "$DB" || { echo "Add the BACKUP_DATABASE_URL secret first"; exit 1; }
+          docker run --rm -e DB="$DB" postgres:17 sh -c 'pg_dump "$DB" -Fc --no-owner' > backup.dump
+          test -s backup.dump
+          ls -l backup.dump
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sbc-db-backup-${{ github.run_id }}
+          path: backup.dump
+          retention-days: 90

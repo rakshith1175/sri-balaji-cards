@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /admin
+# Replace YOUR-DOMAIN with the real website address when the domain is set up (Stage 8).
+Sitemap: https://YOUR-DOMAIN/sitemap.xml
